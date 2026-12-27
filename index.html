@@ -3201,6 +3201,24 @@ And you are mine ❤️</p>
     });
   })();
 </script>
+<audio id="bg-song" src="./rab-ne.mp3" loop preload="auto"></audio>
+<button id="song-btn" type="button" style="position:fixed;right:16px;bottom:16px;z-index:100000;padding:11px 16px;border-radius:999px;border:0;font-weight:800;background:linear-gradient(135deg,#fde047,#f59e0b);color:#2b0918;">
+  🎵 Play Song
+</button>
+<script>
+  const audio = document.getElementById('bg-song');
+  const btn = document.getElementById('song-btn');
+  btn.addEventListener('click', async () => {
+    if (audio.paused) {
+      if (audio.currentTime < 11) audio.currentTime = 11;
+      await audio.play();
+      btn.textContent = '⏸ Pause Song';
+    } else {
+      audio.pause();
+      btn.textContent = '🎵 Play Song';
+    }
+  });
+</script>
 
 
 </body></html>
